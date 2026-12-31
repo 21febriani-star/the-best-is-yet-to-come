@@ -1,0 +1,11 @@
+{
+  "name": "whispers-of-a-new-year",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WHISPERS OF A NEW YEAR — 2027, an interactive aurora and fireworks New Year greeting",
+  "scripts": {
+    "build": "echo 'Static site - no build step required'"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

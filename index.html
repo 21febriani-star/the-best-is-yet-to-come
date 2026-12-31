@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#030612" />
+  <meta name="description" content="WHISPERS OF A NEW YEAR — 2027. An interactive, magical journey beneath the Northern Lights." />
+  <title>WHISPERS OF A NEW YEAR — 2027</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-phase="loading">
+
+  <!-- Graceful loading veil -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-star" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <p class="loader-text">Gathering starlight…</p>
+  </div>
+
+  <!-- THE WORLD -->
+  <div class="world" id="world" aria-hidden="true">
+    <div class="sky-base">
+      <div class="sky-gradient"></div>
+      <div class="sky-nebula nebula-a"></div>
+      <div class="sky-nebula nebula-b"></div>
+      <div class="aurora-haze" id="auroraHaze"></div>
+    </div>
+
+    <canvas class="layer aurora-layer" id="auroraCanvas"></canvas>
+    <canvas class="layer star-layer" id="starCanvas"></canvas>
+
+    <!-- Luminous oversized moon -->
+    <div class="moon-wrap" id="moon">
+      <div class="moon-halo moon-halo-far"></div>
+      <div class="moon-halo moon-halo-mid"></div>
+      <div class="moon-halo moon-halo-near"></div>
+      <div class="moon-disc">
+        <div class="moon-texture"></div>
+        <div class="moon-rim"></div>
+      </div>
+    </div>
+
+    <!-- Floating motes, fireflies, orb bursts, wish star -->
+    <canvas class="layer fx-layer" id="fxCanvas"></canvas>
+
+    <!-- Distant mountain silhouettes -->
+    <div class="mountains">
+      <svg viewBox="0 0 1600 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="farRange" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#2a3d5c" stop-opacity="0.82" />
+            <stop offset="30%" stop-color="#182742" />
+            <stop offset="100%" stop-color="#0b1327" />
+          </linearGradient>
+          <linearGradient id="midRange" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#1e3247" />
+            <stop offset="45%" stop-color="#101d32" />
+            <stop offset="100%" stop-color="#070e1e" />
+          </linearGradient>
+          <linearGradient id="nearRange" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#142234" />
+            <stop offset="60%" stop-color="#081122" />
+            <stop offset="100%" stop-color="#040914" />
+          </linearGradient>
+          <linearGradient id="snowEdge" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#9de8d2" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#9de8d2" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- far ridge with subtle aurora-lit crests -->
+        <path d="M0 420 L0 236 L70 198 L150 224 L250 132 L330 186 L430 114 L520 172 L620 86 L710 158 L810 96 L910 166 L1010 104 L1120 174 L1220 112 L1320 168 L1420 108 L1510 162 L1600 130 L1600 420 Z" fill="url(#farRange)" />
+        <path d="M250 132 L278 148 L250 156 L226 147 Z M620 86 L654 108 L620 118 L594 106 Z M1010 104 L1040 124 L1010 134 L984 122 Z M1420 108 L1450 128 L1420 138 L1394 126 Z" fill="url(#snowEdge)" />
+        <!-- mid ridge -->
+        <path d="M0 420 L0 292 L95 258 L185 294 L300 214 L395 268 L500 186 L595 246 L700 174 L800 232 L900 178 L1010 240 L1110 182 L1210 242 L1310 192 L1415 250 L1510 206 L1600 242 L1600 420 Z" fill="url(#midRange)" />
+        <!-- near ridge -->
+        <path d="M0 420 L0 344 L110 316 L220 350 L340 292 L460 336 L575 284 L690 328 L805 276 L925 326 L1040 286 L1155 332 L1275 290 L1390 334 L1505 298 L1600 326 L1600 420 Z" fill="url(#nearRange)" />
+        <!-- faint shoreline silhouette -->
+        <path d="M0 420 L0 392 Q200 376 400 390 T800 384 T1200 392 T1600 382 L1600 420 Z" fill="#030711" />
+      </svg>
+    </div>
+
+    <!-- Enchanted lake -->
+    <div class="lake">
+      <canvas class="lake-canvas" id="lakeCanvas"></canvas>
+      <div class="lake-glow"></div>
+      <div class="lake-moon-path"></div>
+      <div class="lake-ripples"></div>
+      <div class="lake-mist"></div>
+      <svg class="lake-reeds" viewBox="0 0 1600 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 120 L0 96 Q160 84 320 98 T640 92 T960 100 T1280 88 T1600 98 L1600 120 Z" fill="#02050d" />
+        <g stroke="#050b17" stroke-width="2.5" stroke-linecap="round" fill="none">
+          <path d="M52 106 Q48 74 40 56 M60 106 Q66 78 74 62 M72 106 Q70 82 66 68" />
+          <path d="M340 104 Q334 76 326 60 M350 104 Q356 80 362 66" />
+          <path d="M1210 102 Q1204 72 1196 54 M1220 102 Q1226 76 1232 60 M1232 102 Q1230 80 1226 66" />
+          <path d="M1490 104 Q1484 74 1476 58 M1502 104 Q1508 78 1514 64" />
+        </g>
+      </svg>
+    </div>
+
+    <canvas class="layer fireworks-layer" id="fireworksCanvas"></canvas>
+
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- INTERFACE -->
+  <header class="hud" id="hud">
+    <div class="brand" id="brand">
+      <span class="brand-spark" aria-hidden="true">✧</span>
+      <span class="brand-name">Whispers of a New Year <span class="brand-year">2027</span></span>
+    </div>
+    <div class="audio-controls">
+      <button class="audio-btn" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn atmospheric music on" title="Atmospheric music">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l11-2v13" />
+          <circle cx="6" cy="18" r="2.6" />
+          <circle cx="17" cy="16" r="2.6" />
+        </svg>
+        <span id="musicLabel">Music</span>
+      </button>
+      <button class="audio-btn sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Muted — turn fireworks sound on" title="Fireworks & magical sound effects">
+        <svg class="sound-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9v6h3l4 3V6L7 9H4z" fill="currentColor" stroke="none" />
+          <path class="sound-wave sound-wave-1" d="M15 8.5a5 5 0 0 1 0 7" />
+          <path class="sound-wave sound-wave-2" d="M18 5.5a9 9 0 0 1 0 13" />
+          <path class="sound-slash" d="M3 3l18 18" />
+          <path class="sound-spark" d="M20.5 2l.6 1.9L22.5 4.5l-1.4.6-.6 1.9-.6-1.9-1.4-.6 1.4-.6z" fill="currentColor" stroke="none" />
+        </svg>
+        <span id="soundLabel">Muted</span>
+      </button>
+      <div class="volume-wrap" id="volumeWrap">
+        <label class="sr-only" for="volume">Volume</label>
+        <input type="range" id="volume" min="0" max="100" value="60" aria-label="Audio volume" />
+      </div>
+    </div>
+  </header>
+
+  <main class="stages" id="stages">
+
+    <!-- 1. OPENING -->
+    <section class="stage stage-intro is-active" id="introStage" aria-label="Opening">
+      <div class="intro-copy">
+        <p class="intro-line" id="introLine1">Somewhere between yesterday and tomorrow…</p>
+        <p class="intro-line" id="introLine2">There's a beautiful new beginning waiting for you.</p>
+        <div class="intro-enter" id="introEnter">
+          <button class="glow-btn" id="enterBtn" type="button">
+            <span>ENTER THE NEW YEAR</span><span class="btn-spark" aria-hidden="true">✨</span>
+          </button>
+        </div>
+      </div>
+      <button class="skip-link" id="skipIntroBtn" type="button">Skip opening</button>
+    </section>
+
+    <!-- 2. THE FOUR WISHES -->
+    <section class="stage stage-wishes" id="wishesStage" aria-label="The four wishes">
+      <div class="chapter-head">
+        <p class="chapter-eyebrow">Four little lights in the dark</p>
+        <h1 class="chapter-title">Whispers of a New Year</h1>
+        <p class="chapter-sub">Touch a light to discover what it holds</p>
+      </div>
+
+      <div class="orbs" id="orbs">
+        <button class="orb orb-1" type="button" data-wish="0" aria-label="WISH 01 DREAMS — reveal wish">
+          <span class="orb-halo"></span><span class="orb-ring"></span><span class="orb-core"></span>
+          <span class="orb-dust" aria-hidden="true"></span>
+          <span class="orb-caption"><span class="orb-num">WISH 01</span> <span class="orb-name">DREAMS</span></span>
+        </button>
+        <button class="orb orb-2" type="button" data-wish="1" aria-label="WISH 02 PEACE — reveal wish">
+          <span class="orb-halo"></span><span class="orb-ring"></span><span class="orb-core"></span>
+          <span class="orb-dust" aria-hidden="true"></span>
+          <span class="orb-caption"><span class="orb-num">WISH 02</span> <span class="orb-name">PEACE</span></span>
+        </button>
+        <button class="orb orb-3" type="button" data-wish="2" aria-label="WISH 03 LOVE — reveal wish">
+          <span class="orb-halo"></span><span class="orb-ring"></span><span class="orb-core"></span>
+          <span class="orb-dust" aria-hidden="true"></span>
+          <span class="orb-caption"><span class="orb-num">WISH 03</span> <span class="orb-name">LOVE</span></span>
+        </button>
+        <button class="orb orb-4" type="button" data-wish="3" aria-label="WISH 04 TOMORROW — reveal wish">
+          <span class="orb-halo"></span><span class="orb-ring"></span><span class="orb-core"></span>
+          <span class="orb-dust" aria-hidden="true"></span>
+          <span class="orb-caption"><span class="orb-num">WISH 04</span> <span class="orb-name">TOMORROW</span></span>
+        </button>
+      </div>
+
+      <div class="wishes-footer">
+        <div class="progress" aria-live="polite">
+          <span class="progress-dots" id="progressDots" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span id="progressText">0 of 4 discovered</span>
+        </div>
+        <button class="text-btn" id="wishesNextBtn" type="button">
+          <span id="wishesNextLabel">Continue when you're ready</span> <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. MAKE A WISH -->
+    <section class="stage stage-make-wish" id="makeWishStage" aria-label="Make a wish">
+      <div class="stage-center">
+        <p class="soft-eyebrow">A moment just for you</p>
+        <h2 class="display-title">Now, it's your turn.</h2>
+        <p class="display-question">What is one beautiful thing you wish for this year?</p>
+        <form class="wish-form" id="wishForm" novalidate>
+          <div class="input-row">
+            <label class="sr-only" for="wishInput">Your wish for 2027</label>
+            <input id="wishInput" type="text" maxlength="140" autocomplete="off" placeholder="Write your wish…" />
+          </div>
+          <div class="wish-actions">
+            <button class="glow-btn" id="sendWishBtn" type="submit" disabled>
+              <span>SEND MY WISH TO THE STARS</span><span class="btn-spark" aria-hidden="true">✨</span>
+            </button>
+          </div>
+        </form>
+        <p class="privacy-note">Your wish stays only here, in the quiet between us.</p>
+        <div class="wish-sent" id="wishSent" aria-live="polite">
+          <p class="sent-line">Some wishes are too beautiful not to send to the universe.</p>
+          <button class="glow-btn" id="wishSentNext" type="button"><span>CONTINUE</span><span class="btn-spark" aria-hidden="true">✧</span></button>
+        </div>
+        <button class="text-btn skip-btn" id="skipWishBtn" type="button">Skip this moment →</button>
+      </div>
+    </section>
+
+    <!-- 4. READY FOR THE CELEBRATION -->
+    <section class="stage stage-ready" id="readyStage" aria-label="Ready for a new beginning">
+      <div class="stage-center">
+        <p class="soft-eyebrow">The sky is holding its breath</p>
+        <h2 class="display-title ready-title">Are you ready for<br /><em>a new beginning?</em></h2>
+        <button class="glow-btn glow-btn-grand" id="beginBtn" type="button">
+          <span>LET THE MAGIC BEGIN!</span><span class="btn-spark" aria-hidden="true">✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. THE GRAND FINALE -->
+    <section class="stage stage-finale" id="finaleStage" aria-label="Happy New Year 2027">
+      <div class="finale-content">
+        <p class="finale-kicker" id="finaleKicker">A new chapter opens</p>
+        <h2 class="happy-title" id="happyTitle">HAPPY NEW YEAR</h2>
+        <div class="year-mark" id="yearMark">2027</div>
+        <p class="finale-blessing" id="finaleBlessing">May the coming days be kinder, the little moments be brighter, and the unexpected blessings be greater than you imagined.</p>
+        <p class="finale-closing" id="finaleClosing">The best is yet to come. ✨</p>
+        <div class="finale-actions" id="finaleActions">
+          <button class="glow-btn" id="replayBtn" type="button"><span>EXPERIENCE THE MAGIC AGAIN</span></button>
+          <button class="glow-btn glow-btn-outline" id="shareBtn" type="button"><span>SHARE THE JOY</span><span class="btn-spark" aria-hidden="true">❤️</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Luminous wish reveal dialog -->
+  <div class="wish-reveal" id="wishReveal" role="dialog" aria-modal="true" aria-labelledby="revealLabel" aria-hidden="true">
+    <div class="reveal-backdrop" id="revealBackdrop"></div>
+    <div class="reveal-bloom" aria-hidden="true"></div>
+    <div class="reveal-inner">
+      <p class="reveal-label" id="revealLabel">WISH 01 — DREAMS</p>
+      <div class="reveal-ornament" aria-hidden="true"><span></span>✧<span></span></div>
+      <blockquote class="reveal-message" id="revealMessage"></blockquote>
+      <button class="glow-btn glow-btn-small" id="revealClose" type="button"><span>CONTINUE</span><span class="btn-spark" aria-hidden="true">✧</span></button>
+      <p class="reveal-progress" id="revealProgress">1 of 4</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/audio.js" defer></script>
+  <script src="js/fireworks.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
